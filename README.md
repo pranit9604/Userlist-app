@@ -1,70 +1,109 @@
-# Getting Started with Create React App
+<p align="center">
+  <img src="docs/banner.png" alt="User List App – browse, search and add users with Redux Toolkit" width="100%" />
+</p>
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+<h1 align="center">👥 User List App</h1>
 
-## Available Scripts
+<p align="center">
+  A React app for browsing, searching and adding users, with global state handled by <b>Redux Toolkit</b>, styling by <b>Tailwind CSS</b> and animations by <b>Framer Motion</b>.
+</p>
 
-In the project directory, you can run:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Redux_Toolkit-2-764ABC?logo=redux&logoColor=white" alt="Redux Toolkit" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Framer_Motion-11-0055FF?logo=framer&logoColor=white" alt="Framer Motion" />
+</p>
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ✨ Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 📋 **User list** – users are fetched from the [JSONPlaceholder](https://jsonplaceholder.typicode.com/users) API and shown as cards (name, email, phone, company)
+- 🔎 **Live search** – filter users by **name or email** as you type
+- 👤 **User detail page** – email, phone, address and company for each user at `/users/:id`
+- ➕ **Add a user** – a form for name, email and phone at `/add-user`; the new user is added to the Redux store and you're taken back to the list
+- ⏳ **Loading and error states** tracked in Redux (`idle` → `loading` → `succeeded` / `failed`)
+- 🎞️ **Smooth animations** on the page, heading and search box with Framer Motion
+- 📱 **Responsive** card grid built with Tailwind CSS
 
-### `npm test`
+## 🛠️ Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Area        | Technology |
+| ----------- | ---------- |
+| Framework   | React 18 (Create React App) |
+| Routing     | React Router 7 |
+| State       | Redux Toolkit + React Redux (thunk for fetching) |
+| Styling     | Tailwind CSS 3, PostCSS, Autoprefixer |
+| Animation   | Framer Motion |
+| Data        | JSONPlaceholder REST API |
 
-### `npm run build`
+## 🧭 Routes
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Path          | Page              |
+| ------------- | ----------------- |
+| `/`           | User list + search |
+| `/users/:id`  | User details      |
+| `/add-user`   | Add a new user    |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🔄 Data Flow
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```mermaid
+flowchart LR
+    API[(JSONPlaceholder<br/>/users)] -- fetchUsers thunk --> Store["Redux store<br/>users · status · error"]
+    Store --> List[UserListPage]
+    Store --> Detail[UserDetailPage]
+    Add[AddUserPage] -- addUser --> Store
+```
 
-### `npm run eject`
+## 📂 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+Userlist-app/
+└── src/
+    ├── App.js                     # Routes
+    ├── store.js                   # Redux store
+    ├── features/
+    │   └── users/userSlice.js     # Reducers + fetchUsers thunk
+    ├── pages/
+    │   ├── UserListPage.jsx
+    │   ├── UserDetailPage.jsx
+    │   └── AddUserPage.jsx
+    └── components/
+        ├── UserCard.jsx
+        └── UserDetail.jsx
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🚀 Getting Started
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Prerequisites:** Node.js 18+ and npm.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+# 1. Clone the repository
+git clone https://github.com/pranit9604/Userlist-app.git
+cd Userlist-app
 
-## Learn More
+# 2. Install dependencies
+npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# 3. Start the app
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Open **http://localhost:3000** in your browser.
 
-### Code Splitting
+### Available scripts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm start`     | Run the app in development mode  |
+| `npm test`      | Run tests in watch mode          |
+| `npm run build` | Build the app for production     |
 
-### Analyzing the Bundle Size
+> Users you add are kept in Redux memory only, so they disappear when the page is refreshed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 👤 Author
 
-### Making a Progressive Web App
+**Pranit Kakan** – [@pranit9604](https://github.com/pranit9604)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you like this project, please give it a ⭐!
